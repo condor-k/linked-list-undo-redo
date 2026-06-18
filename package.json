@@ -1,0 +1,20 @@
+{
+  "name": "linked-list-undo-redo",
+  "version": "1.0.0",
+  "description": "Undo/Redo history manager backed by a doubly linked list",
+  "main": "src/javascript/undoRedo.js",
+  "scripts": {
+    "test": "jest --verbose",
+    "demo": "node src/javascript/textEditorExample.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "keywords": [
+    "undo",
+    "redo",
+    "linked-list",
+    "data-structures"
+  ],
+  "license": "MIT"
+}
