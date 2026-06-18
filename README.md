@@ -1,4 +1,4 @@
-<![CDATA[# 🔗 Linked List Undo/Redo: A Complete Guide & Implementation
+# 🔗 Linked List Undo/Redo: A Complete Guide & Implementation
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -102,12 +102,13 @@ graph LR
     HEAD["HEAD (sentinel)"]
     A["Action A"]
     B["Action B"]
-    C["Action C ← current"]
+    C["Action C  current"]
 
-    HEAD <--> A <--> B <--> C
+    HEAD --> A --> B --> C
 
     style C fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 - **Undo** moves `current` one node to the left.
@@ -138,9 +139,10 @@ actions have been performed.
 
 ```mermaid
 graph LR
-    HEAD["HEAD ← current"]
+    HEAD["HEAD  current"]
 
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 ### Step 2 — User Types "A" (Execute Action)
@@ -150,12 +152,13 @@ A new node `Type 'A'` is inserted after `current`. The `current` pointer moves f
 ```mermaid
 graph LR
     HEAD["HEAD"]
-    A["Type 'A' ← current"]
+    A["Type 'A'  current"]
 
-    HEAD <--> A
+    HEAD --> A
 
     style A fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 ### Step 3 — User Types "B"
@@ -164,12 +167,13 @@ graph LR
 graph LR
     HEAD["HEAD"]
     A["Type 'A'"]
-    B["Type 'B' ← current"]
+    B["Type 'B'  current"]
 
-    HEAD <--> A <--> B
+    HEAD --> A --> B
 
     style B fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 ### Step 4 — User Types "C"
@@ -179,12 +183,13 @@ graph LR
     HEAD["HEAD"]
     A["Type 'A'"]
     B["Type 'B'"]
-    C["Type 'C' ← current"]
+    C["Type 'C'  current"]
 
-    HEAD <--> A <--> B <--> C
+    HEAD --> A --> B --> C
 
     style C fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 ### Step 5 — Undo (Ctrl+Z)
@@ -196,14 +201,15 @@ removing 'C' from the document. The node **remains in the list** so it can be re
 graph LR
     HEAD["HEAD"]
     A["Type 'A'"]
-    B["Type 'B' ← current"]
+    B["Type 'B'  current"]
     C["Type 'C'"]
 
-    HEAD <--> A <--> B <--> C
+    HEAD --> A --> B --> C
 
     style B fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
-    style C fill:#FFCDD2,color:#333,stroke:#E57373,stroke-dasharray:5 5
+    style C fill:#FFCDD2,color:#333,stroke:#E57373
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 > The dashed border on `Type 'C'` indicates it is in the *redo zone* — undone but still
@@ -219,12 +225,13 @@ graph LR
     HEAD["HEAD"]
     A["Type 'A'"]
     B["Type 'B'"]
-    C["Type 'C' ← current"]
+    C["Type 'C'  current"]
 
-    HEAD <--> A <--> B <--> C
+    HEAD --> A --> B --> C
 
     style C fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 ### Step 7 — Undo Twice, Then Type "D" (Branch Truncation)
@@ -237,16 +244,17 @@ The user undoes twice (back to 'A'), then types 'D'. Nodes `Type 'B'` and `Type 
 ```mermaid
 graph LR
     HEAD["HEAD"]
-    A["Type 'A' ← current"]
+    A["Type 'A'  current"]
     B["Type 'B'"]
     C["Type 'C'"]
 
-    HEAD <--> A <--> B <--> C
+    HEAD --> A --> B --> C
 
     style A fill:#4CAF50,color:#fff,stroke:#388E3C,stroke-width:2px
-    style B fill:#FFCDD2,color:#333,stroke:#E57373,stroke-dasharray:5 5
-    style C fill:#FFCDD2,color:#333,stroke:#E57373,stroke-dasharray:5 5
+    style B fill:#FFCDD2,color:#333,stroke:#E57373
+    style C fill:#FFCDD2,color:#333,stroke:#E57373
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 **After typing 'D' — B and C are gone:**
@@ -255,12 +263,13 @@ graph LR
 graph LR
     HEAD["HEAD"]
     A["Type 'A'"]
-    D["Type 'D' ← current"]
+    D["Type 'D'  current"]
 
-    HEAD <--> A <--> D
+    HEAD --> A --> D
 
     style D fill:#FF9800,color:#fff,stroke:#F57C00,stroke-width:2px
     style HEAD fill:#9E9E9E,color:#fff,stroke:#757575
+
 ```
 
 ### Step 8 — Edge Cases
@@ -272,13 +281,14 @@ graph LR
 
 ```mermaid
 graph LR
-    HEAD["HEAD ← current (cannot undo)"]
+    HEAD["HEAD  current (cannot undo)"]
     A["Type 'A'"]
     D["Type 'D' (cannot redo past here)"]
 
-    HEAD <--> A <--> D
+    HEAD --> A --> D
 
     style HEAD fill:#F44336,color:#fff,stroke:#D32F2F,stroke-width:2px
+
 ```
 
 ---
@@ -378,6 +388,7 @@ graph TD
     A --> D
 
     style D fill:#FF9800,color:#fff,stroke:#F57C00,stroke-width:2px
+
 ```
 
 **Pros:** No history is ever lost.
@@ -491,4 +502,4 @@ details.
 <p align="center">
   Made with ❤️ for developers who want to understand Undo/Redo from the ground up.
 </p>
-]]>
+
